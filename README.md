@@ -12,7 +12,7 @@ When a sandbox starts but the agent still uses the wrong Python, where should yo
 | 4. Hand off a reproducible run | Can another developer reproduce the result with the delivered image, inputs, mounts and entrypoint? | [Check what was actually tested when an image tag is reused](knowledge/04-reproducible-run/verify-image-p-reproduction.md) |
 | 5. Trace a training job | How do I follow the job and session through logs, trajectories, reward and a training update? | [Find the last verified stage when a trajectory file is missing](knowledge/05-training-traces/missing-trajectory-after-session-completion.md) |
 
-**An example.** A parent runtime image scored 1.0 on one task. A later image kept the same tag and added editor tools. The receiver verified the archive and the loaded image ID, but the build manifest recorded `model_tests_rerun=false`. The practical check is to match the accepted run to the actual image ID before reporting model validation. [Original run](sources/D.md) · [Delivery follow-up](sources/D-followup.md)
+**An example.** A parent runtime image scored 1.0 on one task. A later image kept the same tag and added editor tools. The receiver verified the archive and the loaded image ID, but the build manifest recorded `model_tests_rerun=false`. The practical check is to match the accepted run to the actual image ID before reporting model validation. [Parent image single-task acceptance](sources/2026-10-29-parent-runtime-single-task-acceptance.md) · [Derived image build and receipt](sources/2026-10-29-derived-runtime-image-receipt.md)
 
 ## Use the skill with your own conversation
 
@@ -27,7 +27,7 @@ Give it the current chat, a transcript file, or a few turns with the relevant to
 
 > Read `skills/distill-uni-agent-runs/SKILL.md`. Use this checkout as the knowledge library. My input is [current chat or transcript path]. Focus on [the decision I want to preserve]. The supporting evidence is [message, log, or result file]. Check the existing cards first. Create or update an English card in the appropriate stage if the evidence adds something. Tell me the path, the observation I should verify, and what remains uncertain.
 
-For a first try, point the agent at [the single-sandbox excerpt](sources/B.md). The existing card covers that evidence, so **no change** is a valid result. To try creating a card from scratch, specify a separate, empty directory as the library root and keep the skill and source paths pointed at this checkout.
+For a first try, point the agent at [the single-sandbox image mount and health checks](sources/2026-10-22-single-sandbox-image-mount-and-health-checks.md). The existing card covers that evidence, so **no change** is a valid result. To try creating a card from scratch, specify a separate, empty directory as the library root and keep the skill and source paths pointed at this checkout.
 
 The same [skill](skills/distill-uni-agent-runs/SKILL.md) works from a supplied file path across Codex, Claude Code and DeepSeek Harness (DSH). The agent writing the card can differ from the tool that recorded the session. A DSH training profile with a restricted tool set can export the session for use in a development workspace. If the agent has no filesystem access, supply the skill, transcript and relevant existing cards as text and ask it to return the proposed path and Markdown.
 
@@ -41,6 +41,8 @@ python skills/distill-uni-agent-runs/scripts/read_rollout.py "session.jsonl" --s
 Supported inputs include native Codex rollout records, complete Claude Code messages, DSH session events and generic role/content JSONL. Plain JSONL and gzip use the Python standard library. Zstandard files (`.zst` or `.zstd`) also require the `zstandard` package. For other formats, use a speaker-labelled text excerpt and retain tool-call identities where available.
 
 ## Contribute an observation
+
+Name each source excerpt `sources/YYYY-MM-DD-topic.md` using the date of the main observation and a short description of the decision or result. For a multi-day investigation, include the full date range in the excerpt. Separate runs on the same date by their topic, as in the two image handoff records above.
 
 1. Choose one decision a developer needs to make. Put the card in the stage where that decision happens. Keep the condition, next check and expected observations together.
 2. Check whether an existing card already answers that question. Update it when a new run changes its scope or supplies missing evidence. Start a separate card for a different decision. Repeated evidence needs no edit.
